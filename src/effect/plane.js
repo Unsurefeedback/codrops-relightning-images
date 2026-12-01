@@ -8,12 +8,13 @@ import { Mesh, MeshPhongNodeMaterial, PlaneGeometry } from 'three/webgpu'
 import { setDebugView } from '../debug.js'
 import { diffuseNode } from './nodes/diffuse.js'
 import { normalNode, uDisplacementScale } from './nodes/normal.js'
+import { parallaxUvNode } from './nodes/parallax.js'
 import { shadowNode } from './nodes/shadow.js'
 import { coverUv } from './nodes/texture-fit.js'
 import { depthNode } from './textures.js'
 
 export function createPlane() {
-  const vUv = coverUv()
+  const vUv = parallaxUvNode(coverUv())
   const depth = depthNode.sample(vUv).r
 
   const material = new MeshPhongNodeMaterial({ specular: 0x000000 })
