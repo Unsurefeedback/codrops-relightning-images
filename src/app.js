@@ -8,6 +8,7 @@ import {
 import { inspector } from './debug.js'
 import { setupDemo } from './demos.js'
 import { setupLight } from './effect/light.js'
+import { setupParallax, updateParallax } from './effect/nodes/parallax.js'
 import { createPlane } from './effect/plane.js'
 import { setupTextures } from './effect/textures.js'
 
@@ -34,6 +35,7 @@ const camera = new OrthographicCamera()
 camera.position.set(0, 0, 5)
 
 setupLight(scene, camera)
+setupParallax()
 
 const plane = createPlane()
 scene.add(plane)
@@ -56,4 +58,7 @@ addEventListener('resize', () => {
   onResize()
 })
 
-renderer.setAnimationLoop(() => renderer.render(scene, camera))
+renderer.setAnimationLoop(() => {
+  updateParallax()
+  renderer.render(scene, camera)
+})
